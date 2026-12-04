@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyperion: 3-d dust continuum radiative transfer</title>
+  <meta name="description" content="Hyperion is an open-source parallelized three-dimensional dust continuum radiative transfer code, with an easy-to-use Python interface.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="name">hyperion</h1>
+  <p class="tagline">An open-source parallelized three-dimensional dust continuum radiative transfer code</p>
+  <p class="version">Version <span class="release-version">1.0.0</span></p>
+  <nav class="buttons">
+    <a class="button primary" href="https://docs.hyperion-rt.org/en/stable/">Documentation</a>
+    <a class="button" href="#install">Install</a>
+    <a class="button" href="https://github.com/hyperion-rt/hyperion">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+  <section>
+    <h2>Features</h2>
+    <ul class="features">
+      <li>Dust continuum radiative transfer</li>
+      <li>Dust temperature calculation</li>
+      <li>SEDs, images, and polarization maps</li>
+      <li>Arbitrary 3-d geometry</li>
+      <li>Multiple sources and dust populations</li>
+      <li>Arbitrary dust properties</li>
+      <li>Cartesian, polar, adaptive (octree and AMR) and Voronoi grids</li>
+      <li>Integration with <a href="https://yt-project.org">yt</a> for importing and visualizing grids</li>
+      <li>Easy-to-use Python library to set up, run, and post-process models</li>
+      <li>High-performance parallelized (MPI) Fortran core</li>
+    </ul>
+    <p>The code is described in <a href="https://ui.adsabs.harvard.edu/abs/2011A%26A...536A..79R/abstract">Robitaille (2011)</a>, and is actively maintained.</p>
+    <p id="latest-release" hidden>The latest release is version <span class="release-version"></span>, released on <span id="release-date"></span>.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p>The easiest way to install Hyperion, including the Fortran code and all its dependencies, is with <a href="https://conda-forge.org/miniforge/">conda</a>:</p>
+    <pre><code>conda install -c conda-forge hyperion</code></pre>
+    <p>See the <a href="https://docs.hyperion-rt.org/en/stable/installation/installation.html">installation instructions</a> for other ways of installing Hyperion, including building the Fortran code yourself, and the <a href="https://docs.hyperion-rt.org/en/stable/">documentation</a> for tutorials and the full user guide.</p>
+  </section>
+
+  <section>
+    <h2>Stay informed</h2>
+    <p>If you use Hyperion, join the <a href="https://groups.google.com/g/hyperion-announce">hyperion-announce</a> mailing list to hear about new releases.</p>
+  </section>
+
+  <section>
+    <h2>Cite</h2>
+    <p>If your work makes use of Hyperion, please cite:</p>
+    <blockquote class="citation">
+      Robitaille, T. P. 2011, <em>HYPERION: an open-source parallelized three-dimensional dust continuum radiative transfer code</em>, Astronomy &amp; Astrophysics, 536, A79
+      <span class="links">
+        <a href="https://ui.adsabs.harvard.edu/abs/2011A%26A...536A..79R/abstract">ADS</a>
+        <a href="https://ui.adsabs.harvard.edu/abs/2011A%26A...536A..79R/exportcitation">BibTeX</a>
+        <a href="https://doi.org/10.1051/0004-6361/201117150">DOI</a>
+      </span>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>Get help and contribute</h2>
+    <p>If you encounter a problem with the code or would like to request a new feature, please open an issue on the <a href="https://github.com/hyperion-rt/hyperion/issues">issue tracker</a>. You can also send questions to <a href="mailto:help@hyperion-rt.org">help@hyperion-rt.org</a>.</p>
+    <p>Contributions to the code and documentation are welcome: see the <a href="https://docs.hyperion-rt.org/en/stable/contributing.html">contributing guide</a> for how to get started.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Hyperion is maintained by <a href="https://github.com/astrofrog">Thomas Robitaille</a> and released under the BSD 2-clause license.</p>
+</footer>
+
+<script>
+  // Show the latest release and its date from PyPI, and update the version in
+  // the header. If PyPI cannot be reached or JavaScript is disabled, the
+  // release sentence stays hidden and the header keeps the version written in
+  // the page. PyPI reports the latest stable version (not pre-releases) as
+  // info.version.
+  fetch('https://pypi.org/pypi/hyperion/json')
+    .then(response => response.json())
+    .then(data => {
+      const version = data.info.version;
+      const files = data.releases[version] || [];
+      if (!files.length) return;
+      const uploaded = files.map(file => file.upload_time_iso_8601).sort()[0];
+      const date = new Date(uploaded).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+      document.querySelectorAll('.release-version').forEach(element => element.textContent = version);
+      document.getElementById('release-date').textContent = date;
+      document.getElementById('latest-release').hidden = false;
+    })
+    .catch(() => {});
+</script>
+
+</body>
+</html>
